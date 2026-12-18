@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NCLEX-RN Answers and Rationales</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7fafa;--ink:#22302f;--mut:#6a7a79;--card:#fff;--line:#dbe6e6;--br:#0e7c86;--ok:#1f8a4c;--okb:#e4f5ea;--no:#b3402f;--nob:#fbeceb;--tint:#e3f3f4}
+@media(prefers-color-scheme:dark){:root{--bg:#121a1a;--ink:#e8f0ef;--mut:#9bb0ae;--card:#1b2626;--line:#2e3f3f;--br:#4fc3cc;--ok:#5fd08b;--okb:#17301f;--no:#ff8e7d;--nob:#33201d;--tint:#17302f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;line-height:1.45}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);padding:10px 14px}
+.in{max-width:820px;margin:0 auto}h1{font-family:Fredoka,sans-serif;font-size:20px;margin:0 0 8px;color:var(--br)}
+.sets{display:flex;gap:6px;flex-wrap:wrap}.sets b{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;align-self:center;margin-right:2px}
+.chip{font:inherit;font-size:13px;font-weight:700;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:4px 11px;cursor:pointer}
+.chip.on{background:var(--br);border-color:var(--br);color:#fff}@media(prefers-color-scheme:dark){.chip.on{color:#07201f}}
+.ctl{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.ctl>*{font:inherit;font-size:14px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.ctl input{flex:1;min-width:140px}
+main{max-width:820px;margin:0 auto;padding:12px 14px 60px}
+.cnt{font-size:13px;color:var(--mut);margin:4px 2px 10px}
+.q{background:var(--card);border:2px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+.q>summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}.q>summary::-webkit-details-marker{display:none}
+.num{flex:none;min-width:38px;height:38px;border-radius:50%;background:var(--br);color:#fff;font-family:Fredoka,sans-serif;display:flex;align-items:center;justify-content:center;font-size:15px;padding:0 4px}@media(prefers-color-scheme:dark){.num{color:#07201f}}
+.st{flex:1;font-size:15px}.tags{margin-top:5px;display:flex;gap:5px;flex-wrap:wrap}.tag{font-size:11px;font-weight:800;border-radius:99px;padding:1px 8px;background:var(--tint);color:var(--br)}
+.q[open]{border-color:var(--br)}
+.body{padding:0 14px 14px 62px}@media(max-width:520px){.body{padding-left:14px}}
+.opt{display:flex;gap:8px;padding:7px 10px;border-radius:10px;margin:5px 0;border:2px solid var(--line);font-size:14.5px}
+.opt.c{background:var(--okb);border-color:var(--ok)}.opt .l{font-weight:800;flex:none;width:18px}
+.opt.c .l::after{content:" \2713";color:var(--ok)}
+.why{font-size:13px;color:var(--no);margin:-2px 0 6px 12px}
+.lab{font-family:Fredoka,sans-serif;font-size:14px;color:var(--br);margin:12px 0 2px}
+.ans{background:var(--okb);border-left:5px solid var(--ok);border-radius:8px;padding:8px 12px;margin:8px 0;font-weight:700}
+.ex{background:var(--tint);border-radius:10px;padding:8px 10px;margin:8px 0;font-size:13.5px;overflow-x:auto}
+table{border-collapse:collapse;font-size:13px;width:100%}td,th{border:1px solid var(--line);padding:4px 7px;text-align:left}th{background:var(--tint)}
+.ex img{max-width:100%;border-radius:8px;background:#fff}
+td.g{background:var(--okb);font-weight:700}
+ol.s{margin:4px 0;padding-left:22px}.s li{margin:3px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.cols>div{border:2px solid var(--line);border-radius:10px;padding:6px 10px}.cols h4{margin:0 0 4px;font-size:13px;color:var(--br)}
+.bad{opacity:.55;text-decoration:line-through}
+.mk{color:var(--ok);font-weight:800}
+mark.k{background:var(--okb);border-bottom:3px solid var(--ok);padding:1px 4px;border-radius:4px}
+.empty{text-align:center;color:var(--mut);padding:40px 0}
+</style></head><body>
+<header><div class="in"><h1>NCLEX-RN Answers and Rationales</h1>
+<div class="sets" id="sets"></div>
+<div class="ctl"><input id="q" type="search" placeholder="Search questions and rationales"><select id="ar"></select><select id="ty"></select><button class="chip" id="all">Open all</button></div></div></header>
+<main><div class="cnt" id="cnt"></div><div id="list"></div></main>
+<script>
+const SETS=[['Book',[['book1','Test 1'],['book2','Test 2']]],['Simulator',[1,2,3,4,5,6,7,8,9,10].map(n=>['sim'+n,'Test '+n])]];
+const AR={MOC:'Management of Care',SAF:'Safety and Infection Control',HPM:'Health Promotion',PSY:'Psychosocial Integrity',BAS:'Basic Care and Comfort',PHA:'Pharmacological Therapies',RED:'Reduction of Risk Potential',PHY:'Physiological Adaptation',CASE:'Case Study'};
+const TY={MC:'Multiple choice',SATA:'Select all that apply',SEQ:'Ordering',FILL:'Calculation',MATRIX:'Matrix',CLOZE:'Drop-down',HILITE:'Highlight',DRAG:'Drag and drop',BOWTIE:'Bow tie'};
+const L='ABCDEFGH';let cur=null,data=null,cache={},open=false;
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+try{cur=localStorage.getItem('nclex_ak')}catch(e){}
+if(!SETS.flat(2).some(x=>x[0]===cur))cur='book1';
+$('ar').innerHTML='<option value="">All areas</option>'+Object.entries(AR).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('ty').innerHTML='<option value="">All types</option>'+Object.entries(TY).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+function chips(){$('sets').innerHTML=SETS.map(([g,a])=>`<b>${g}</b>`+a.map(([id,t])=>`<button class="chip ${id===cur?'on':''}" data-id="${id}">${t}</button>`).join('')).join('');
+ document.querySelectorAll('#sets .chip').forEach(b=>b.onclick=()=>{cur=b.dataset.id;try{localStorage.setItem('nclex_ak',cur)}catch(e){}load()})}
+async function load(){chips();$('list').innerHTML='<div class="empty">Loading</div>';
+ try{if(!cache[cur]){const r=await fetch('data/'+cur+'.json');cache[cur]=await r.json()}data=cache[cur];render()}catch(e){$('list').innerHTML='<div class="empty">Could not load this test.</div>'}}
+function tbl(rows,hl){return '<table>'+rows.map((r,i)=>'<tr>'+r.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')+'</tr>').join('')+'</table>'}
+function exhibit(it){let h='';if(it.image)h+=`<div class="ex"><img src="${it.image}" alt="Exhibit"></div>`;
+ const e=it.exhibit;if(e)h+=`<div class="ex"><b>Exhibit</b>${Array.isArray(e)?tbl(e):'<div>'+esc(e)+'</div>'}</div>`;return h}
+function caseBox(it){if(it.case==null)return '';const c=data.cases[it.case];
+ return `<details class="ex"><summary><b>${esc(c.title)}</b> (questions ${c.first} to ${c.last}) tap for the client chart</summary><p>${esc(c.intro)}</p>${c.tabs.map(t=>`<div><b>${esc(t.name)}</b>${t.kind==='table'?tbl(t.body):'<p>'+esc(t.body)+'</p>'}</div>`).join('')}</details>`}
+function ans(it){let h='';const t=it.type;
+ if(t==='MC'||t==='SATA'){const ks=t==='MC'?[it.key]:it.keys;
+  h+=it.options.map((o,i)=>`<div class="opt ${ks.includes(i)?'c':''}"><span class="l">${L[i]}</span><span>${esc(o)}</span></div>`+(t==='MC'&&it.why&&it.why[i]&&!ks.includes(i)?`<div class="why">Why not: ${esc(it.why[i])}</div>`:'')).join('')}
+ else if(t==='SEQ')h+=`<div class="ans">Correct order</div><ol class="s">${it.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`;
+ else if(t==='FILL'){h+=`<div class="ans">Answer: ${esc(it.answer)}</div>`;if(it.calc&&it.calc.length)h+=`<div class="lab">Step by step</div>`+it.calc.map(s=>`<div>${esc(s)}</div>`).join('')}
+ else if(t==='MATRIX')h+=`<div class="ex">${tbl([['Statement',...it.cols],...it.rows.map(r=>[r.t,...it.cols.map((_,c)=>c===r.c?'\u2713':'')])])}</div>`;
+ else if(t==='CLOZE'){let i=0;const tx=esc(it.text).replace(/\{(\d+)\}/g,(m,n)=>{const b=it.blanks[n-1];return `<mark class="k">${esc(b.opts[b.c])}</mark>`});h+=`<div class="ans" style="font-weight:600">${tx}</div>`;
+  h+=it.blanks.map((b,i)=>`<div class="why" style="color:var(--mut)">Blank ${i+1} options: ${b.opts.map((o,j)=>j===b.c?`<b class="mk">${esc(o)}</b>`:esc(o)).join(' / ')}</div>`).join('')}
+ else if(t==='HILITE')h+=it.segs.map((s,i)=>`<div class="opt ${it.keys.includes(i)?'c':''}"><span>${esc(s)}</span>${it.keys.includes(i)?'<span class="mk">\u2713 highlight</span>':''}</div>`).join('');
+ else if(t==='DRAG')h+=`<div class="cols">${it.bins.map((b,bi)=>`<div><h4>${esc(b)}</h4>${it.items.filter(x=>x.b===bi).map(x=>`<div>\u2022 ${esc(x.t)}</div>`).join('')}</div>`).join('')}</div>`;
+ else if(t==='BOWTIE'){const col=(n,a)=>`<div><h4>${n}</h4>${a.map(x=>`<div class="${x.ok?'mk':'bad'}">${x.ok?'\u2713 ':''}${esc(x.t)}</div>`).join('')}</div>`;
+  h+=`<div class="cols">${col('Condition',it.conds)}${col('Actions',it.acts)}${col('Monitoring',it.params)}</div>`}
+ return h}
+function card(it){const sel=(it.type==='SATA'?' (select all that apply)':'');
+ return `<details class="q" ${open?'open':''}><summary><div class="num">${it.n}</div><div class="st">${esc(it.stem)}<div class="tags"><span class="tag">${AR[it.cat]||it.cat}</span><span class="tag">${TY[it.type]}</span>${it.step?`<span class="tag">${esc(it.step)}</span>`:''}</div></div></summary>
+ <div class="body">${caseBox(it)}${exhibit(it)}${ans(it)}<div class="lab">Interpretation</div><div>${esc(it.interp)}</div><div class="lab">Explanation</div><div>${esc(it.expl)}</div></div></details>`}
+function render(){const q=$('q').value.toLowerCase().trim(),a=$('ar').value,t=$('ty').value;
+ const f=data.items.filter(it=>(!a||it.cat===a)&&(!t||it.type===t)&&(!q||JSON.stringify(it).toLowerCase().includes(q)));
+ $('cnt').textContent=`${data.title}: showing ${f.length} of ${data.items.length} questions`;
+ $('list').innerHTML=f.length?f.map(card).join(''):'<div class="empty">No questions match.</div>'}
+['q','ar','ty'].forEach(i=>$(i).oninput=render);
+$('all').onclick=()=>{open=!open;$('all').textContent=open?'Close all':'Open all';document.querySelectorAll('.q').forEach(d=>d.open=open)};
+load();
+</script></body></html>

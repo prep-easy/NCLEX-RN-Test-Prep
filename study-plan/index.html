@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NCLEX-RN 4 Week Study Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf8f3;--ink:#2a2622;--mut:#7a7168;--card:#fff;--line:#e7dfd3;--brand:#0e7c86}
+@media(prefers-color-scheme:dark){:root{--bg:#171513;--ink:#f1ece4;--mut:#a79d90;--card:#23201d;--line:#3a352f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);padding:12px 16px}
+.in{max-width:760px;margin:0 auto}
+h1{font-family:Fredoka,sans-serif;font-size:21px;margin:0;color:var(--brand)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--mut)}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;flex:1;min-width:120px}.bar i{display:block;height:100%;width:0;background:var(--brand);transition:width .3s}
+input[type=date]{font:inherit;padding:5px 8px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+button.rs{font:inherit;font-weight:700;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer}
+button.rs.arm{background:#c0392b;color:#fff;border-color:#c0392b}
+main{max-width:760px;margin:0 auto;padding:14px 16px 50px}
+details{margin:14px 0;border-left:8px solid var(--c);background:var(--t);border-radius:16px;padding:0}
+@media(prefers-color-scheme:dark){details{background:color-mix(in srgb,var(--c) 16%,var(--card))}}
+summary{cursor:pointer;list-style:none;padding:14px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+summary::-webkit-details-marker{display:none}
+.wt{font-family:Fredoka,sans-serif;font-size:19px;color:var(--i)}@media(prefers-color-scheme:dark){.wt{color:var(--c)}}
+.ws{font-size:12.5px;color:var(--mut)} .wc{font-weight:800;font-size:13px;color:var(--i);white-space:nowrap}@media(prefers-color-scheme:dark){.wc{color:var(--c)}}
+.days{padding:0 12px 12px;display:grid;gap:10px}
+.day{background:var(--card);border-radius:14px;padding:12px 14px;border:2px solid transparent}
+.day.done{border-color:var(--c)}
+.dh{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.bd{width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Fredoka,sans-serif;font-size:16px;flex:none}
+.day.done .bd{background:#2e9e5b}
+.dt{font-family:Fredoka,sans-serif;font-size:16.5px;flex:1}.dd{font-size:12px;color:var(--mut)}
+.pill{background:#ffd166;color:#4a3300;font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;margin-left:6px}
+label{display:flex;gap:9px;align-items:flex-start;padding:5px 0;font-size:14.5px;line-height:1.35;cursor:pointer}
+input[type=checkbox]{width:19px;height:19px;margin-top:1px;accent-color:var(--c);flex:none}
+label.k span{text-decoration:line-through;color:var(--mut)}
+.note{font-size:12.5px;color:var(--mut);margin-top:6px}
+</style></head><body>
+<header><div class="in"><h1>NCLEX-RN 4 Week Study Plan</h1>
+<div class="row"><div class="bar"><i id="pb"></i></div><span id="st"></span></div>
+<div class="row"><label style="padding:0;font-size:13px">Start date <input type="date" id="sd"></label><button class="rs" id="rs">Reset progress</button></div></div></header>
+<main id="m"></main>
+<script>
+const W=[{"name": "Care Management and Mind", "sub": "Management of Care (18%) and Psychosocial Integrity (9%)", "c": "#d6456b", "t": "#fde8ee", "i": "#8a1f3d"}, {"name": "Drugs and Safety", "sub": "Pharmacological Therapies (16%) and Safety and Infection Control (13%)", "c": "#0e8a8f", "t": "#dff3f3", "i": "#075559"}, {"name": "Body Systems and Results", "sub": "Physiological Adaptation (14%) and Reduction of Risk Potential (12%)", "c": "#e0912a", "t": "#fdf0da", "i": "#7d4c07"}, {"name": "Final Lap", "sub": "Health Promotion (9%), Basic Care and Comfort (9%) and two full timed tests", "c": "#7a52c7", "t": "#ede7f9", "i": "#432580"}], D=[{"n": 1, "w": 0, "t": "Know the exam", "tasks": ["Read Chapter 1 (What the NCLEX-RN Is) and Chapter 2 (Registration and Exam Day)", "Skim the Test Plan weights and write down the eight Client Needs areas", "40 practice questions: Simulator Test 3, questions 1 to 40, Tutor mode", "Start your error log: question, why you missed it, the rule to remember"]}, {"n": 2, "w": 0, "t": "Management of Care, part 1", "tasks": ["Read Chapter 3 up to Client Rights, Consent and Ethics (delegation and priorities)", "Flashcards: Management of Care, first 45 cards of 91", "40 practice questions: Simulator Test 3, questions 41 to 80, Tutor mode", "Add every miss to the error log"]}, {"n": 3, "w": 0, "t": "Management of Care, part 2", "tasks": ["Read the rest of Chapter 3 (ethics, legal duties, orders, conflict)", "Flashcards: Management of Care, last 46 cards", "40 practice questions: Simulator Test 3, questions 81 to 120, Tutor mode", "Say the five rights of delegation aloud without notes"]}, {"n": 4, "w": 0, "t": "Psychosocial Integrity, part 1", "tasks": ["Read Chapter 6 up to Substance Use, Abuse and Crisis Care", "Flashcards: Psychosocial Integrity, first 23 cards of 45", "30 practice questions: Simulator Test 3, questions 121 to 150, Tutor mode", "Review the error log"]}, {"n": 5, "w": 0, "t": "Psychosocial Integrity, part 2", "tasks": ["Read the rest of Chapter 6 (crisis, grief, suicide risk, trauma)", "Flashcards: Psychosocial Integrity, last 22 cards", "40 practice questions: Simulator Test 4, questions 1 to 40, Tutor mode", "List the signs of lithium toxicity and alcohol withdrawal from memory"]}, {"n": 6, "w": 0, "t": "Mixed review", "tasks": ["Reread How to Answer These Questions in Chapters 3 and 6", "Flashcards: redo your Review again pile for both areas", "40 practice questions: Simulator Test 4, questions 41 to 80, Tutor mode", "Review the error log and mark topics you missed twice"]}, {"n": 7, "w": 0, "t": "Diagnostic check", "tasks": ["Book Practice Test 1, questions 1 to 50, timed at about 100 minutes", "Read every rationale, including the ones you got right", "Sort your misses by Client Needs area and name your top 3 weak topics", "Rest in the evening"]}, {"n": 8, "w": 1, "t": "Drug classes", "tasks": ["Read the first half of Chapter 8 (heart, blood pressure, clot and diabetes drugs)", "Flashcards: Pharmacological Therapies, first 40 cards of 80", "40 practice questions: Simulator Test 4, questions 81 to 120, Tutor mode", "Do 10 dose calculations"]}, {"n": 9, "w": 1, "t": "Antidotes and IV therapy", "tasks": ["Read the second half of Chapter 8 (antidotes, IV therapy, pain and antibiotic drugs)", "Flashcards: Pharmacological Therapies, last 40 cards", "30 practice questions: Simulator Test 4, questions 121 to 150, Tutor mode", "Do 10 dose calculations"]}, {"n": 10, "w": 1, "t": "Calculation day", "tasks": ["Rework every calculation example in Chapter 8", "Write the antidote list from memory: heparin, warfarin, digoxin, opioids, acetaminophen, benzodiazepines, magnesium", "40 practice questions: Simulator Test 5, questions 1 to 40, Tutor mode", "Do 10 more dose calculations"]}, {"n": 11, "w": 1, "t": "Safety and infection, part 1", "tasks": ["Read the first half of Chapter 4 (accidents, standard and transmission precautions)", "Flashcards: Safety and Infection Control, first 32 cards of 64", "40 practice questions: Simulator Test 5, questions 41 to 80, Tutor mode", "Do 10 dose calculations"]}, {"n": 12, "w": 1, "t": "Safety and infection, part 2", "tasks": ["Read the rest of Chapter 4 (restraints, fire, hazards, error prevention)", "Flashcards: Safety and Infection Control, last 32 cards", "40 practice questions: Simulator Test 5, questions 81 to 120, Tutor mode", "Do 10 dose calculations"]}, {"n": 13, "w": 1, "t": "Mixed review", "tasks": ["Draw the airborne, droplet and contact chart from memory", "Flashcards: redo your Review again pile for both areas", "30 practice questions: Simulator Test 5, questions 121 to 150, Tutor mode", "Do 10 dose calculations"]}, {"n": 14, "w": 1, "t": "Checkpoint", "tasks": ["Book Practice Test 1, questions 51 to 100, timed at about 100 minutes", "Read every rationale and update the error log", "Compare the weak topic list with week 1 and cross off what you fixed", "Rest in the evening"]}, {"n": 15, "w": 2, "t": "Fluids, electrolytes and heart", "tasks": ["Read the first third of Chapter 10 (fluids, electrolytes and the heart)", "Flashcards: Physiological Adaptation, first 23 cards of 68", "40 practice questions: Simulator Test 6, questions 1 to 40, Tutor mode", "Write the normal values for potassium, sodium and calcium from memory"]}, {"n": 16, "w": 2, "t": "Lungs and brain", "tasks": ["Read the middle third of Chapter 10 (lungs and nervous system)", "Flashcards: Physiological Adaptation, cards 24 to 46", "40 practice questions: Simulator Test 6, questions 41 to 80, Tutor mode", "Add every miss to the error log"]}, {"n": 17, "w": 2, "t": "Endocrine, kidney and shock", "tasks": ["Read the rest of Chapter 10 (endocrine, kidney, liver and shock)", "Flashcards: Physiological Adaptation, last 22 cards", "40 practice questions: Simulator Test 6, questions 81 to 120, Tutor mode", "Review the error log"]}, {"n": 18, "w": 2, "t": "Labs and blood gases", "tasks": ["Read the first half of Chapter 9 (laboratory values and blood gases)", "Flashcards: Reduction of Risk Potential, first 30 cards of 61", "30 practice questions: Simulator Test 6, questions 121 to 150, Tutor mode", "Practice 5 blood gas interpretations"]}, {"n": 19, "w": 2, "t": "Tests and procedures", "tasks": ["Read the rest of Chapter 9 (diagnostic tests, procedures and surgery care)", "Flashcards: Reduction of Risk Potential, last 31 cards", "40 practice questions: Simulator Test 7, questions 1 to 40, Tutor mode", "Review the error log"]}, {"n": 20, "w": 2, "t": "Case study day", "tasks": ["Work the three case studies in Simulator Test 10, Tutor mode, and read every rationale", "Reread How to Answer These Questions in Chapters 9 and 10", "Flashcards: redo your Review again pile for both areas", "Practice 5 blood gas interpretations"]}, {"n": 21, "w": 2, "t": "Timed test", "tasks": ["Book Practice Test 2, questions 1 to 75, timed at about 150 minutes", "Read every rationale and update the error log", "Name your 5 weakest topics from all three weeks", "Rest in the evening"]}, {"n": 22, "w": 3, "t": "Full timed test 1", "tasks": ["Simulator Test 1 in Exam mode: 150 questions, five hours with breaks, no going back", "Do not look anything up during the test", "Record your points and percentage, and remember it is a practice score, not a pass or fail prediction", "Rest in the evening"]}, {"n": 23, "w": 3, "t": "Review test 1", "tasks": ["Review every rationale from Simulator Test 1, including correct answers", "Sort misses by Client Needs area and rebuild your weak topic list", "Reread the chapter sections for your 3 lowest areas", "Flashcards: redo your Review again pile"]}, {"n": 24, "w": 3, "t": "Health Promotion", "tasks": ["Read Chapter 5 (growth, pregnancy, newborn, prevention and screening)", "Flashcards: Health Promotion and Maintenance, all 46 cards", "40 practice questions: Simulator Test 7, questions 41 to 80, Tutor mode", "Update the error log"]}, {"n": 25, "w": 3, "t": "Basic Care and Comfort", "tasks": ["Read Chapter 7 (mobility, nutrition, elimination, hygiene and comfort)", "Flashcards: Basic Care and Comfort, all 45 cards", "40 practice questions: Simulator Test 7, questions 81 to 120, Tutor mode", "Update the error log"]}, {"n": 26, "w": 3, "t": "Full timed test 2", "tasks": ["Simulator Test 2 in Exam mode: 150 questions, five hours with breaks, no going back", "Record your points and percentage and compare with test 1", "Rest in the evening"]}, {"n": 27, "w": 3, "t": "Light review and logistics", "tasks": ["Review the error log and your top 10 weak topics, no new material", "Read Chapters 11 and 12 (mindset and the exam day checklist)", "Flashcards: Review again pile only, 30 minutes", "Check your appointment time, route, ID and the name match on your ATT"]}, {"n": 28, "w": 3, "t": "Rest", "tasks": ["No studying today", "Go for a walk, eat well and pack your ID", "Set two alarms and sleep early"]}];
+let st={sd:'',c:{}};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem('nclex_plan')||'{}'))}catch(e){}
+const $=id=>document.getElementById(id);
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+if(!st.sd)st.sd=iso(new Date());
+$('sd').value=st.sd;
+function save(){try{localStorage.setItem('nclex_plan',JSON.stringify(st))}catch(e){}}
+function dateOf(n){const d=new Date(st.sd+'T00:00:00');d.setDate(d.getDate()+n-1);return d}
+function build(){
+ const open=[...document.querySelectorAll('details')].map(x=>x.open);
+ let h='';
+ W.forEach((w,wi)=>{
+  const ds=D.filter(d=>d.w===wi);
+  h+=`<details ${open.length?(open[wi]?'open':''):(wi===0?'open':'')} style="--c:${w.c};--t:${w.t};--i:${w.i}" data-w="${wi}"><summary><div><div class="wt">Week ${wi+1}: ${w.name}</div><div class="ws">${w.sub}</div></div><div class="wc" id="wc${wi}"></div></summary><div class="days">`;
+  ds.forEach(d=>{
+   h+=`<div class="day" id="day${d.n}"><div class="dh"><div class="bd" id="bd${d.n}">${d.n}</div><div style="flex:1"><div class="dt">${d.t}<span class="pill" id="pl${d.n}" hidden>Today</span></div><div class="dd" id="dd${d.n}"></div></div></div>`;
+   d.tasks.forEach((t,i)=>{const id=`d${d.n}-t${i}`;h+=`<label id="l${id}"><input type="checkbox" data-id="${id}" ${st.c[id]?'checked':''}><span>${t}</span></label>`});
+   h+=`</div>`});
+  h+=`</div></details>`});
+ $('m').innerHTML=h;
+ document.querySelectorAll('input[type=checkbox]').forEach(cb=>cb.onchange=()=>{st.c[cb.dataset.id]=cb.checked;save();render()});
+ render();
+}
+function render(){
+ let dc=0,tc=0,tt=0;const wcnt=W.map(()=>[0,0]);
+ const today=iso(new Date());
+ D.forEach(d=>{
+  const all=d.tasks.every((_,i)=>st.c[`d${d.n}-t${i}`]);
+  d.tasks.forEach((_,i)=>{const id=`d${d.n}-t${i}`;tt++;const k=!!st.c[id];if(k)tc++;$('l'+id).classList.toggle('k',k)});
+  if(all)dc++;wcnt[d.w][1]++;if(all)wcnt[d.w][0]++;
+  $('day'+d.n).classList.toggle('done',all);
+  $('day'+d.n).style.setProperty('--c',W[d.w].c);
+  $('bd'+d.n).textContent=all?'\u2713':d.n;
+  const dt=dateOf(d.n);$('dd'+d.n).textContent=dt.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+  $('pl'+d.n).hidden=iso(dt)!==today;
+ });
+ W.forEach((_,i)=>$('wc'+i).textContent=wcnt[i][0]+'/'+wcnt[i][1]+' days');
+ $('pb').style.width=(tc/tt*100)+'%';
+ $('st').textContent=`${dc} of ${D.length} days complete, ${tc} of ${tt} tasks checked`;
+}
+$('sd').onchange=e=>{st.sd=e.target.value||iso(new Date());save();render()};
+let arm=false,tm;
+$('rs').onclick=()=>{const b=$('rs');if(!arm){arm=true;b.classList.add('arm');b.textContent='Tap again to confirm';tm=setTimeout(()=>{arm=false;b.classList.remove('arm');b.textContent='Reset progress'},3000)}else{clearTimeout(tm);arm=false;b.classList.remove('arm');b.textContent='Reset progress';st.c={};save();build()}};
+build();
+</script></body></html>

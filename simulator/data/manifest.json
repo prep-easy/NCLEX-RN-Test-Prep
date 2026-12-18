@@ -1,0 +1,64 @@
+{
+ "tests": [
+  {
+   "id": 1,
+   "title": "Simulator Test 1",
+   "file": "data/sim1.json",
+   "count": 150
+  },
+  {
+   "id": 2,
+   "title": "Simulator Test 2",
+   "file": "data/sim2.json",
+   "count": 150
+  },
+  {
+   "id": 3,
+   "title": "Simulator Test 3",
+   "file": "data/sim3.json",
+   "count": 150
+  },
+  {
+   "id": 4,
+   "title": "Simulator Test 4",
+   "file": "data/sim4.json",
+   "count": 150
+  },
+  {
+   "id": 5,
+   "title": "Simulator Test 5",
+   "file": "data/sim5.json",
+   "count": 150
+  },
+  {
+   "id": 6,
+   "title": "Simulator Test 6",
+   "file": "data/sim6.json",
+   "count": 150
+  },
+  {
+   "id": 7,
+   "title": "Simulator Test 7",
+   "file": "data/sim7.json",
+   "count": 150
+  },
+  {
+   "id": 8,
+   "title": "Simulator Test 8",
+   "file": "data/sim8.json",
+   "count": 150
+  },
+  {
+   "id": 9,
+   "title": "Simulator Test 9",
+   "file": "data/sim9.json",
+   "count": 150
+  },
+  {
+   "id": 10,
+   "title": "Simulator Test 10",
+   "file": "data/sim10.json",
+   "count": 150
+  }
+ ]
+}
